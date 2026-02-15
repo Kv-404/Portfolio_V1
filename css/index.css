@@ -1,0 +1,38 @@
+/* Home Page Layout */
+.header-top-left {
+    position: fixed;
+    top: 3rem;
+    left: 4rem;
+    text-align: left;
+    z-index: 10;
+}
+
+.nav-right {
+    position: fixed;
+    top: 50%;
+    right: 4rem;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.5rem;
+    z-index: 10;
+}
+
+.nav-link-text {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    cursor: none;
+    display: inline-block;
+}
+
+.nav-link-text:hover {
+    text-decoration: line-through;
+    opacity: 0.5;
+    font-style: italic;
+}

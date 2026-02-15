@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Mono:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+
+    <main class="container">
+        <div class="glass-card fade-in" style="max-width: 500px;">
+            <header style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="font-size: 2rem;">CONTACT</h2>
+                <div style="margin-top: 1rem;"><a href="index.html" class="btn btn-outline"
+                        style="font-size: 0.8rem;">&larr; HUB</a></div>
+            </header>
+
+            <div class="nav-list">
+                <button id="emailBtn" class="nav-item">EMAIL ME</button>
+                <a href="https://www.linkedin.com/in/kv404/" target="_blank" class="nav-item">LINKEDIN</a>
+            </div>
+            <div id="copyMsg"
+                style="text-align:center; margin-top:1rem; opacity:0; transition:opacity 0.3s; font-size:0.8rem;">Copied
+                to clipboard!</div>
+        </div>
+    </main>
+
+    <script src="js/dither.js"></script>
+    <script src="js/cursor.js"></script>
+    <script>
+        const emailBtn = document.getElementById('emailBtn');
+        const copyMsg = document.getElementById('copyMsg');
+        const email = 'kv404@protonmail.com';
+
+        emailBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(email).then(() => {
+                const originalText = emailBtn.innerText;
+                emailBtn.innerText = 'COPIED!';
+                copyMsg.style.opacity = '1';
+
+                setTimeout(() => {
+                    emailBtn.innerText = originalText;
+                    copyMsg.style.opacity = '0';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                // Fallback: just open mailto
+                window.location.href = `mailto:${email}`;
+            });
+        });
+    </script>
+</body>
+
+</html>

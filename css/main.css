@@ -1,0 +1,525 @@
+:root {
+    --bg-color: #050505;
+    --text-color: #f0f0f0;
+    --accent-color: #ffffff;
+    --font-heading: 'Space Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* WebGL Canvas Background */
+#bgCanvas {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* Layout Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: #7cc2ff;
+    box-shadow: 0 0 15px rgba(77, 166, 255, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--text-color);
+}
+
+.btn-outline:hover {
+    border-color: var(--text-color);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Navigation List */
+.nav-list {
+    list-style: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.nav-item {
+    display: block;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+}
+
+.nav-item:hover {
+    background: rgba(var(--accent-color), 0.1);
+    border-color: var(--accent-color);
+    letter-spacing: 1px;
+}
+
+/* 404 Specific */
+.error-container {
+    text-align: center;
+}
+
+.error-code {
+    font-size: 6rem;
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    text-shadow: 0 0 20px rgba(77, 166, 255, 0.5);
+    margin-bottom: -1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Custom Cursor */
+body {
+    cursor: none;
+    /* Hide default cursor */
+}
+
+a,
+button {
+    cursor: none;
+    /* Ensure it's hidden on interactive elements too */
+}
+
+#custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    /* Centering logic handled in JS via transform, but margin helps offset */
+    margin-left: -20px;
+    margin-top: -20px;
+    mix-blend-mode: difference;
+    transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
+}
+
+#cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    margin-left: -3px;
+    margin-top: -3px;
+    mix-blend-mode: difference;
+}
+
+/* Cursor Hover State */
+#custom-cursor.hovered {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: transparent;
+    margin-left: -30px;
+    margin-top: -30px;
+}
+
+/* 3D Tilt Cards */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    max-width: 900px;
+    perspective: 1000px;
+    /* Essential for 3D effect */
+}
+
+.menu-card {
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.1s ease-out, border-color 0.3s ease, background 0.3s ease;
+    transform-style: preserve-3d;
+    cursor: none;
+}
+
+.menu-card:hover {
+    border-color: var(--accent-color);
+    background: rgba(40, 40, 40, 0.8);
+    /* Transform is handled by JS for tilt */
+}
+
+.menu-card h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    transform: translateZ(20px);
+    /* Parallax text */
+}
+
+/* Layout Utilities - Final Refinement */
+/* Layout Utilities - Final Refinement (Swapped) */
+.header-top-left {
+    position: fixed;
+    top: 3rem;
+    left: 4rem;
+    /* Swapped from Right */
+    text-align: left;
+    z-index: 10;
+}
+
+.nav-right {
+    position: fixed;
+    top: 50%;
+    right: 4rem;
+    /* Swapped from Left */
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Right align the links */
+    gap: 1.5rem;
+    z-index: 10;
+}
+
+.nav-link-text {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    cursor: none;
+    /* Custom cursor */
+    display: inline-block;
+}
+
+.nav-link-text:hover {
+    text-decoration: line-through;
+    opacity: 0.5;
+    font-style: italic;
+}
+
+/* Glitch Effect */
+.glitch {
+    position: relative;
+    color: var(--text-color);
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -1px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim-1 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -1px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim-2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+    0% {
+        clip: rect(30px, 9999px, 10px, 0);
+    }
+
+    5% {
+        clip: rect(70px, 9999px, 90px, 0);
+    }
+
+    10% {
+        clip: rect(10px, 9999px, 80px, 0);
+    }
+
+    15% {
+        clip: rect(90px, 9999px, 20px, 0);
+    }
+
+    20% {
+        clip: rect(10px, 9999px, 60px, 0);
+    }
+
+    25% {
+        clip: rect(50px, 9999px, 30px, 0);
+    }
+
+    30% {
+        clip: rect(80px, 9999px, 40px, 0);
+    }
+
+    35% {
+        clip: rect(20px, 9999px, 70px, 0);
+    }
+
+    40% {
+        clip: rect(60px, 9999px, 10px, 0);
+    }
+
+    45% {
+        clip: rect(40px, 9999px, 90px, 0);
+    }
+
+    50% {
+        clip: rect(90px, 9999px, 50px, 0);
+    }
+
+    55% {
+        clip: rect(10px, 9999px, 20px, 0);
+    }
+
+    60% {
+        clip: rect(70px, 9999px, 30px, 0);
+    }
+
+    65% {
+        clip: rect(30px, 9999px, 60px, 0);
+    }
+
+    70% {
+        clip: rect(60px, 9999px, 80px, 0);
+    }
+
+    75% {
+        clip: rect(20px, 9999px, 10px, 0);
+    }
+
+    80% {
+        clip: rect(80px, 9999px, 90px, 0);
+    }
+
+    85% {
+        clip: rect(50px, 9999px, 40px, 0);
+    }
+
+    90% {
+        clip: rect(10px, 9999px, 70px, 0);
+    }
+
+    95% {
+        clip: rect(40px, 9999px, 20px, 0);
+    }
+
+    100% {
+        clip: rect(90px, 9999px, 50px, 0);
+    }
+}
+
+@keyframes glitch-anim-2 {
+    0% {
+        clip: rect(60px, 9999px, 80px, 0);
+    }
+
+    5% {
+        clip: rect(30px, 9999px, 10px, 0);
+    }
+
+    10% {
+        clip: rect(90px, 9999px, 50px, 0);
+    }
+
+    15% {
+        clip: rect(10px, 9999px, 20px, 0);
+    }
+
+    20% {
+        clip: rect(50px, 9999px, 90px, 0);
+    }
+
+    25% {
+        clip: rect(20px, 9999px, 60px, 0);
+    }
+
+    30% {
+        clip: rect(80px, 9999px, 30px, 0);
+    }
+
+    35% {
+        clip: rect(40px, 9999px, 10px, 0);
+    }
+
+    40% {
+        clip: rect(70px, 9999px, 50px, 0);
+    }
+
+    45% {
+        clip: rect(10px, 9999px, 80px, 0);
+    }
+
+    50% {
+        clip: rect(30px, 9999px, 20px, 0);
+    }
+
+    55% {
+        clip: rect(90px, 9999px, 40px, 0);
+    }
+
+    60% {
+        clip: rect(50px, 9999px, 60px, 0);
+    }
+
+    65% {
+        clip: rect(20px, 9999px, 70px, 0);
+    }
+
+    70% {
+        clip: rect(80px, 9999px, 30px, 0);
+    }
+
+    75% {
+        clip: rect(60px, 9999px, 50px, 0);
+    }
+
+    80% {
+        clip: rect(10px, 9999px, 10px, 0);
+    }
+
+    85% {
+        clip: rect(40px, 9999px, 90px, 0);
+    }
+
+    90% {
+        clip: rect(70px, 9999px, 20px, 0);
+    }
+
+    95% {
+        clip: rect(30px, 9999px, 60px, 0);
+    }
+
+    100% {
+        clip: rect(80px, 9999px, 40px, 0);
+    }
+}
+
+.menu-card p {
+    opacity: 0.6;
+    font-size: 0.9rem;
+    transform: translateZ(10px);
+    /* Parallax text */
+}
+
+/* Page Transition */
+body.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
